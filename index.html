@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Johari Alon | Freelance Web Developer</title>
+  <meta name="description"
+    content="Johari Alon is a freelance web developer who builds web apps and landing pages for small businesses.">
+  <meta name="theme-color" content="#0d1210">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/webp" href="images/profile.webp">
+</head>
+
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-10 6L2 7" />
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" />
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <path d="M2 9h4v12H2z" />
+      <circle cx="4" cy="4" r="2" />
+    </symbol>
+    <symbol id="i-git" viewBox="0 0 24 24">
+      <path
+        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-4a3 3 0 0 0-1-2.500c3-.3 6-1.500 6-7a5 5 0 0 0-1.500-3.700 5 5 0 0 0-.1-3.700s-1.200-.3-3.900 1.500a13 13 0 0 0-7 0C6.300.8 5.100 1.100 5.100 1.100A5 5 0 0 0 5 4.800a5 5 0 0 0-1.500 3.700c0 5.500 3 6.700 6 7a3 3 0 0 0-.9 2.500v4" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </symbol>
+    <symbol id="i-app" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M7 14h5" />
+    </symbol>
+    <symbol id="i-page" viewBox="0 0 24 24">
+      <path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </symbol>
+  </svg>
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader-photo">
+      <img src="images/profile.webp" alt="" width="140" height="140">
+    </div>
+    <p class="loader-name">Johari Alon</p>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <header class="header">
+    <a href="#home" class="logo">Mr. Johari</a>
+    <nav class="nav" id="nav">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Change theme">
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19" />
+        </svg>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />
+        </svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="tag rise" style="--d:.1s">Freelance Web Developer</p>
+          <h1 class="rise" style="--d:.25s">I build <span>web apps</span> and <span>landing pages</span>.</h1>
+          <p class="intro rise" style="--d:.4s">Hi, I'm Johari Alon. I build modern, fast, and user-friendly websites
+            for small businesses.</p>
+          <p class="location rise" style="--d:.5s"><svg class="icon" aria-hidden="true">
+              <use href="#i-pin" />
+            </svg>Quezon City, Philippines</p>
+          <div class="buttons rise" style="--d:.55s">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="files/resume.pdf" class="btn ghost" download="Johari-Alon-Resume.pdf">Download Resume</a>
+          </div>
+        </div>
+        <div class="hero-side pop" style="--d:.1s">
+          <div class="hero-photo">
+            <img src="images/profile.webp" alt="Portrait of Johari Alon" width="680" height="680" fetchpriority="high">
+          </div>
+          <div class="socials">
+            <a href="mailto:joharialon98@gmail.com" aria-label="Email"><svg class="icon">
+                <use href="#i-mail" />
+              </svg></a>
+            <a href="tel:+639663167420" aria-label="Mobile"><svg class="icon">
+                <use href="#i-phone" />
+              </svg></a>
+            <a href="https://www.facebook.com/johari.alon.90" aria-label="Facebook" target="_blank" rel="noopener"><svg
+                class="icon">
+                <use href="#i-facebook" />
+              </svg></a>
+            <a href="https://www.linkedin.com/in/johari-alon-192174317/" aria-label="LinkedIn" target="_blank"
+              rel="noopener"><svg class="icon">
+                <use href="#i-linkedin" />
+              </svg></a>
+            <a href="https://github.com/10292002" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon">
+                <use href="#i-git" />
+              </svg></a>
+          </div>
+          <a href="#contact" class="btn primary"><svg class="icon" aria-hidden="true">
+              <use href="#i-mail" />
+            </svg>Message me</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <p class="label reveal">01 / Services</p>
+        <h2 class="title reveal">What I can do for you</h2>
+        <div class="services">
+          <article class="card reveal">
+            <svg class="icon service-icon" aria-hidden="true">
+              <use href="#i-app" />
+            </svg>
+            <h3>Web Apps</h3>
+            <p>Replace manual work with a system for orders, products, or records.</p>
+          </article>
+          <article class="card reveal">
+            <svg class="icon service-icon" aria-hidden="true">
+              <use href="#i-page" />
+            </svg>
+            <h3>Landing Pages</h3>
+            <p>Show your business, products, and contact details on a mobile-friendly page.</p>
+          </article>
+          <article class="card reveal">
+            <svg class="icon service-icon" aria-hidden="true">
+              <use href="#i-user" />
+            </svg>
+            <h3>Portfolio Websites</h3>
+            <p>Present your skills and work to clients and employers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="label reveal">02 / Projects</p>
+        <h2 class="title reveal">Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="solo" aria-pressed="false">Solo</button>
+          <button class="filter" data-filter="team" aria-pressed="false">Team work</button>
+        </div>
+        <div class="grid work">
+          <article class="card reveal" data-type="team">
+            <button class="thumb" aria-label="View Leey Crafts and Blooms image"><img src="images/leey-crafts.webp"
+                alt="Screenshot of Leey Crafts and Blooms" width="800" height="500" loading="lazy"></button>
+            <span class="type">Web App</span>
+            <h3>Leey Crafts and Blooms</h3>
+            <p>An online shop. The admin manages products, and customers place orders on the landing page. I built the
+              customer side in a team.</p>
+            <p class="meta">2026 | HTML, CSS, JavaScript, PHP, SQL</p>
+            <a href="https://leeycrafts.kesug.com/" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+          </article>
+          <article class="card reveal" data-type="solo">
+            <button class="thumb" aria-label="View Halal Street Food image"><img src="images/halal-street-food.webp"
+                alt="Screenshot of Halal Street Food" width="800" height="500" loading="lazy"></button>
+            <span class="type">Web App</span>
+            <h3>Halal Street Food</h3>
+            <p>An online food ordering system. The admin manages food products, and customers place orders on the
+              landing page. I built it alone.</p>
+            <p class="meta">2024 | HTML, CSS, JavaScript, Firebase Console, Email JS</p>
+            <a href="#" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+          </article>
+          <article class="card reveal" data-type="team">
+            <button class="thumb" aria-label="View Grading Management System image"><img src="images/grading-management-system.webp"
+                alt="Screenshot of Grading Management System" width="800" height="500" loading="lazy"></button>
+            <span class="type">Web App</span>
+            <h3>Grading Management System</h3>
+            <p>A system that manages student grades. I built the admin side in a team.</p>
+            <p class="meta">2025 | HTML, CSS, JavaScript, PHP, SQL</p>
+            <a href="#" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+          </article>
+          <article class="card reveal" data-type="solo">
+            <button class="thumb" aria-label="View Portfolio Website image"><img src="images/portfolio.webp"
+                alt="Screenshot of Portfolio Website" width="800" height="500" loading="lazy"></button>
+            <span class="type">Landing Page</span>
+            <h3>Portfolio Website</h3>
+            <p>A portfolio that shows my skills and projects to clients and employers. I built it alone.</p>
+            <p class="meta">2026 | HTML, CSS, JavaScript</p>
+            <a href="#" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <p class="label reveal">03 / About</p>
+        <h2 class="title reveal">About Me</h2>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <h3>How I help</h3>
+            <p class="text">I help small businesses and startups replace manual work with simple web apps. I also build
+              personal websites and portfolios for people who do not have one yet.</p>
+            <p class="text">I start by learning your goals and asking about your preferred layout and colors. You see
+              the result before it goes live.</p>
+            <p class="text">I am an IT student. I build mobile-first sites with HTML, CSS, JavaScript, PHP, and MySQL.
+            </p>
+          </div>
+          <div class="panel reveal">
+            <h3>Tools and Technologies</h3>
+            <div class="chips">
+              <span class="chip"><span class="tool-icon i-html" aria-hidden="true"></span>HTML5</span>
+              <span class="chip"><span class="tool-icon i-css" aria-hidden="true"></span>CSS</span>
+              <span class="chip"><span class="tool-icon i-js" aria-hidden="true"></span>JavaScript</span>
+              <span class="chip"><span class="tool-icon i-php" aria-hidden="true"></span>PHP</span>
+              <span class="chip"><span class="tool-icon i-mysql" aria-hidden="true"></span>MySQL</span>
+              <span class="chip"><span class="tool-icon i-github" aria-hidden="true"></span>GitHub</span>
+              <span class="chip"><span class="tool-icon i-cpp" aria-hidden="true"></span>C/C++</span>
+              <span class="chip"><span class="tool-icon i-vscode" aria-hidden="true"></span>VS Code</span>
+              <span class="chip"><span class="tool-icon i-cloudflare" aria-hidden="true"></span>Cloudflare</span>
+              <span class="chip"><span class="tool-icon i-firebase" aria-hidden="true"></span>Firebase Console</span>
+              <span class="chip"><span class="tool-icon i-emailjs" aria-hidden="true"></span>Email JS</span>
+              <span class="chip"><span class="tool-icon i-infinityfree" aria-hidden="true"></span>InfinityFree</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <p class="label reveal">04 / Experience</p>
+        <h2 class="title reveal">Experience</h2>
+        <div class="item reveal">
+          <h3>Student Web Developer</h3>
+          <p class="meta">Bestlink College of the Philippines, 2024 to Present</p>
+          <p>Built web systems for school projects, including a grading system and ordering systems, using HTML, CSS,
+            JavaScript, PHP, and SQL.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="container">
+        <p class="label reveal">05 / Credentials</p>
+        <h2 class="title reveal">Credentials</h2>
+        <div class="item reveal">
+          <h3>BS in Information Technology</h3>
+          <p class="meta">Bestlink College of the Philippines, Expected 2028</p>
+        </div>
+        <div class="item reveal">
+          <h3>Preparing Future Researchers</h3>
+          <p class="meta">Building Research Excellence Through Innovation, Global Perspectives, and Community
+            Engagement, 2026</p>
+        </div>
+        <div class="item reveal">
+          <h3>Tesda: NC II</h3>
+          <p class="meta">Computer Systems Servicing, 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="label reveal">06 / Contact</p>
+        <h2 class="title reveal">Have a project in mind? Let's talk!</h2>
+        <div class="contact-grid reveal">
+          <div>
+            <a href="mailto:joharialon98@gmail.com" class="contact-link"><span class="contact-name"><svg class="icon">
+                  <use href="#i-mail" />
+                </svg>Email</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="tel:+639663167420" class="contact-link"><span class="contact-name"><svg class="icon">
+                  <use href="#i-phone" />
+                </svg>Mobile</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="https://www.facebook.com/johari.alon.90" class="contact-link" target="_blank" rel="noopener"><span
+                class="contact-name"><svg class="icon">
+                  <use href="#i-facebook" />
+                </svg>Facebook</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="https://www.linkedin.com/in/johari-alon-192174317/" class="contact-link" target="_blank"
+              rel="noopener"><span class="contact-name"><svg class="icon">
+                  <use href="#i-linkedin" />
+                </svg>LinkedIn</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="https://github.com/10292002" class="contact-link" target="_blank" rel="noopener"><span
+                class="contact-name"><svg class="icon">
+                  <use href="#i-git" />
+                </svg>GitHub</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+          </div>
+          <form class="form panel" id="contactForm" action="https://formspree.io/f/mnjwnrgr" method="POST">
+            <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+            <label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email"
+                required></label>
+            <label>Message<textarea name="message" rows="5" placeholder="Tell me about your project" maxlength="2000"
+                required></textarea></label>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <button type="submit" class="btn primary"><svg class="icon" aria-hidden="true">
+                <use href="#i-mail" />
+              </svg>Send message</button>
+            <p id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Johari Alon</p>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer">
+    <button class="icon-btn" id="viewerClose" aria-label="Close image"><svg class="icon" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg></button>
+    <img id="viewerImg" alt="">
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
