@@ -83,18 +83,21 @@ window.addEventListener("scroll", function () {
   progress.style.transform = "scaleX(" + (max ? root.scrollTop / max : 0) + ")";
 }, { passive: true });
 
-const filters = document.querySelectorAll(".filter");
+const filterSelect = document.getElementById("filterSelect");
+const workCards = document.querySelectorAll(".work .card");
+const emptyState = document.getElementById("emptyState");
 
-filters.forEach(function (button) {
-  button.addEventListener("click", function () {
-    filters.forEach(function (item) {
-      item.classList.toggle("active", item === button);
-      item.setAttribute("aria-pressed", item === button);
-    });
-    document.querySelectorAll(".work .card").forEach(function (card) {
-      card.hidden = button.dataset.filter !== "all" && card.dataset.type !== button.dataset.filter;
-    });
+filterSelect.addEventListener("change", function () {
+  let count = 0;
+  workCards.forEach(function (card) {
+    const match = filterSelect.value === "all" || card.dataset.roles.split(" ").includes(filterSelect.value);
+    card.hidden = !match;
+    card.classList.toggle("enter", match);
+    if (match) {
+      count++;
+    }
   });
+  emptyState.hidden = count > 0;
 });
 
 const viewer = document.getElementById("viewer");
