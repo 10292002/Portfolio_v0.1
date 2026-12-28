@@ -779,34 +779,6 @@ body::before {
   transform: translateX(100%);
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: -16px 0 28px;
-}
-
-.filter {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
-}
-
-.filter:hover {
-  transform: translateY(-2px);
-}
-
-.filter.active {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
 .work .card {
   display: flex;
   flex-direction: column;
@@ -1014,10 +986,6 @@ svg[hidden] {
   margin-bottom: 28px;
 }
 
-.filters {
-  margin: -8px 0 24px;
-}
-
 .services {
   display: grid;
   gap: 20px;
@@ -1134,5 +1102,95 @@ svg[hidden] {
   .contact-grid {
     grid-template-columns: 1fr minmax(0, 480px);
     gap: 48px;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: -8px 0 24px;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.filter-label .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.select-wrap {
+  position: relative;
+  width: min(100%, 260px);
+}
+
+.select-wrap .icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: transform 0.3s;
+}
+
+.select-wrap:focus-within .icon {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.filter-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 44px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.filter-select:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.filter-select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.work .card[hidden],
+.empty-state[hidden] {
+  display: none;
+}
+
+.work .card.enter {
+  animation: enter 0.4s ease backwards;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px;
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
   }
 }
