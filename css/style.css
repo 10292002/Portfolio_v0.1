@@ -786,6 +786,10 @@ body::before {
   padding: 14px;
 }
 
+.work .card[hidden] {
+  display: none;
+}
+
 .work .card.reveal.show:hover {
   transform: translateY(-6px);
 }
