@@ -1198,3 +1198,23 @@ svg[hidden] {
     transform: translateY(16px) scale(0.96);
   }
 }
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.stack .tool-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.3s;
+}
+
+.stack .tool-icon:hover {
+  color: var(--accent);
+  transform: translateY(-4px) scale(1.15);
+}
