@@ -8,5 +8,5 @@ if (!["localhost", "127.0.0.1"].includes(location.hostname)) {
     t.src = "https://www.clarity.ms/tag/" + i;
     y = l.getElementsByTagName(r)[0];
     y.parentNode.insertBefore(t, y);
-  })(window, document, "clarity", "script", "YOUR_PROJECT_ID");
+  })(window, document, "clarity", "script", "100f94v0n6c");
 }
