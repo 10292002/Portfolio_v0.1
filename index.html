@@ -18,8 +18,9 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"
       rel="stylesheet">
   </noscript>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script src="js/clarity.js" defer></script>
+  <script src="js/modals.js?v=4"></script>
   <link rel="icon" type="image/webp" href="images/profile.webp">
 </head>
 
@@ -72,6 +73,18 @@
     <symbol id="i-empty" viewBox="0 0 24 24">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-4-4M8 11h6" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M7 4v16l13-8z" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5" />
+    </symbol>
+    <symbol id="i-up" viewBox="0 0 24 24">
+      <path d="m6 15 6-6 6 6" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
     </symbol>
   </svg>
   <div class="loader" id="loader" role="status" aria-label="Loading">
@@ -129,7 +142,11 @@
         </div>
         <div class="hero-side pop" style="--d:.1s">
           <div class="hero-photo">
-            <img src="images/profile.webp" alt="Portrait of Johari Alon" width="680" height="680" fetchpriority="high">
+            <button type="button" class="photo-btn" data-open="profileModal" aria-label="View profile summary">
+              <img src="images/profile.webp" alt="Portrait of Johari Alon" width="680" height="680"
+                fetchpriority="high">
+            </button>
+            <span class="photo-hint" aria-hidden="true">Click me!</span>
           </div>
           <div class="socials">
             <a href="mailto:joharialon98@gmail.com" aria-label="Email"><svg class="icon">
@@ -150,9 +167,11 @@
                 <use href="#i-git" />
               </svg></a>
           </div>
-          <a href="#contact" class="btn primary"><svg class="icon" aria-hidden="true">
+          <button type="button" class="btn primary" data-open="contactModal">
+            <svg class="icon" aria-hidden="true">
               <use href="#i-mail" />
-            </svg>Message me</a>
+            </svg>Message me
+          </button>
         </div>
       </div>
     </section>
@@ -227,9 +246,15 @@
               <span class="tool-icon i-css" role="img" aria-label="CSS" title="CSS"></span>
               <span class="tool-icon i-js" role="img" aria-label="JavaScript" title="JavaScript"></span>
             </div>
-            <a href="https://jodev.wuaze.com/" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
+            <div class="card-actions">
+              <a href="https://jodev.wuaze.com/" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                  <use href="#i-link" />
+                </svg></a>
+              <button type="button" class="watch" data-video="" data-title="Portfolio Website">Watch<svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-play" />
+                </svg></button>
+            </div>
           </article>
           <article class="card reveal" data-roles="developer">
             <button class="thumb" aria-label="View Leey Crafts and Blooms image"><img src="images/leey-crafts.webp"
@@ -245,9 +270,16 @@
               <span class="tool-icon i-php" role="img" aria-label="PHP" title="PHP"></span>
               <span class="tool-icon i-mysql" role="img" aria-label="SQL" title="SQL"></span>
             </div>
-            <a href="https://leeycrafts.kesug.com/" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
+            <div class="card-actions">
+              <a href="https://leey-crafts.kesug.com/" class="visit" target="_blank" rel="noopener">Visit<svg
+                  class="icon">
+                  <use href="#i-link" />
+                </svg></a>
+              <button type="button" class="watch" data-video="" data-title="Portfolio Website">Watch<svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-play" />
+                </svg></button>
+            </div>
           </article>
           <article class="card reveal" data-roles="solo">
             <button class="thumb" aria-label="View Halal Street Food image"><img src="images/halal-street-food.webp"
@@ -264,9 +296,15 @@
               <span class="tool-icon i-firebase" role="img" aria-label="Firebase" title="Firebase"></span>
               <span class="tool-icon i-emailjs" role="img" aria-label="EmailJS" title="EmailJS"></span>
             </div>
-            <a href="#" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
+            <div class="card-actions">
+              <a href="https://jodev.wuaze.com/" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                  <use href="#i-link" />
+                </svg></a>
+              <button type="button" class="watch" data-video="" data-title="Portfolio Website">Watch<svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-play" />
+                </svg></button>
+            </div>
           </article>
           <article class="card reveal" data-roles="team-leader">
             <button class="thumb" aria-label="View GradeFlow image"><img src="images/gradeflow.webp"
@@ -282,9 +320,16 @@
               <span class="tool-icon i-php" role="img" aria-label="PHP" title="PHP"></span>
               <span class="tool-icon i-mysql" role="img" aria-label="SQL" title="SQL"></span>
             </div>
-            <a href="#" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
+            <div class="card-actions">
+              <a href="https://jodev.wuaze.com/" class="visit" target="_blank" rel="noopener">Visit<svg class="icon">
+                  <use href="#i-link" />
+                </svg></a>
+              <button type="button" class="watch" data-video="" data-title="Portfolio Website">Watch<svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-play" />
+                </svg></button>
+            </div>
+            </svg></a>
           </article>
         </div>
         <div class="empty-state" id="emptyState" role="status" hidden>
@@ -368,49 +413,39 @@
       <div class="container">
         <p class="label reveal">06 / Contact</p>
         <h2 class="title reveal">Have a project in mind? Let's talk!</h2>
-        <div class="contact-grid reveal">
-          <div>
-            <a href="mailto:joharialon98@gmail.com" class="contact-link"><span class="contact-name"><svg class="icon">
-                  <use href="#i-mail" />
-                </svg>Email</span><svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
-            <a href="tel:+639663167420" class="contact-link"><span class="contact-name"><svg class="icon">
-                  <use href="#i-phone" />
-                </svg>Mobile</span><svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
-            <a href="https://www.facebook.com/johari.alon.90" class="contact-link" target="_blank" rel="noopener"><span
-                class="contact-name"><svg class="icon">
-                  <use href="#i-facebook" />
-                </svg>Facebook</span><svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
-            <a href="https://www.linkedin.com/in/johari-alon-192174317/" class="contact-link" target="_blank"
-              rel="noopener"><span class="contact-name"><svg class="icon">
-                  <use href="#i-linkedin" />
-                </svg>LinkedIn</span><svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
-            <a href="https://github.com/10292002" class="contact-link" target="_blank" rel="noopener"><span
-                class="contact-name"><svg class="icon">
-                  <use href="#i-git" />
-                </svg>GitHub</span><svg class="icon">
-                <use href="#i-link" />
-              </svg></a>
-          </div>
-          <form class="form panel" id="contactForm" action="https://formspree.io/f/mnjwnrgr" method="POST">
-            <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
-            <label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email"
-                required></label>
-            <label>Message<textarea name="message" rows="5" placeholder="Tell me about your project" maxlength="2000"
-                required></textarea></label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-            <button type="submit" class="btn primary"><svg class="icon" aria-hidden="true">
+        <div class="contact-list reveal">
+          <a href="mailto:joharialon98@gmail.com" class="contact-link"><span class="contact-name"><svg class="icon">
                 <use href="#i-mail" />
-              </svg>Send message</button>
-            <p id="formStatus" role="status"></p>
-          </form>
+              </svg>Email</span><svg class="icon">
+              <use href="#i-link" />
+            </svg></a>
+          <a href="tel:+639663167420" class="contact-link"><span class="contact-name"><svg class="icon">
+                <use href="#i-phone" />
+              </svg>Mobile</span><svg class="icon">
+              <use href="#i-link" />
+            </svg></a>
+          <a href="https://www.facebook.com/johari.alon.90" class="contact-link" target="_blank" rel="noopener"><span
+              class="contact-name"><svg class="icon">
+                <use href="#i-facebook" />
+              </svg>Facebook</span><svg class="icon">
+              <use href="#i-link" />
+            </svg></a>
+          <a href="https://www.linkedin.com/in/johari-alon-192174317/" class="contact-link" target="_blank"
+            rel="noopener"><span class="contact-name"><svg class="icon">
+                <use href="#i-linkedin" />
+              </svg>LinkedIn</span><svg class="icon">
+              <use href="#i-link" />
+            </svg></a>
+          <a href="https://github.com/10292002" class="contact-link" target="_blank" rel="noopener"><span
+              class="contact-name"><svg class="icon">
+                <use href="#i-git" />
+              </svg>GitHub</span><svg class="icon">
+              <use href="#i-link" />
+            </svg></a>
+          <button type="button" class="btn primary contact-cta" data-open="contactModal"><svg class="icon"
+              aria-hidden="true">
+              <use href="#i-chat" />
+            </svg>Send a message</button>
         </div>
       </div>
     </section>
@@ -422,6 +457,83 @@
       <p>This site uses Microsoft Clarity to record visits and improve the pages.</p>
     </div>
   </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-up" />
+    </svg>
+  </button>
+  <button type="button" class="fab" data-open="contactModal" aria-label="Open contact form">
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-chat" />
+    </svg>
+  </button>
+
+  <dialog class="modal" id="contactModal" aria-labelledby="contactTitle">
+    <div class="modal-body">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Close"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+      <h2 id="contactTitle">Send a message</h2>
+      <form class="form" id="contactForm" action="https://formspree.io/f/mnjwnrgr" method="POST">
+        <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email"
+            required></label>
+        <label>Message<textarea name="message" rows="5" placeholder="Tell me about your project" maxlength="2000"
+            required></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <button type="submit" class="btn primary"><svg class="icon" aria-hidden="true">
+            <use href="#i-mail" />
+          </svg>Send message</button>
+        <p id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="profileModal" aria-labelledby="profileTitle">
+    <div class="modal-body">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Close"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+      <div class="profile">
+        <img class="profile-img" src="images/profile.webp" alt="Portrait of Johari Alon" width="680" height="680">
+        <div>
+          <h2 id="profileTitle">Johari Alon</h2>
+          <p class="profile-role">Freelance Web Developer in Quezon City, Philippines</p>
+          <p>IT student who builds mobile-first web apps, landing pages, and portfolio websites for small businesses and
+            startups.</p>
+          <dl class="facts">
+            <dt>Education</dt>
+            <dd>BS Information Technology, Bestlink College of the Philippines (Expected 2028)</dd>
+            <dt>Certification</dt>
+            <dd>TESDA NC II, Computer Systems Servicing (2025)</dd>
+            <dt>Seminar</dt>
+            <dd>Preparing Future Researchers (2026)</dd>
+            <dt>Skills</dt>
+            <dd>HTML5, CSS, JavaScript, PHP, MySQL, C/C++, GitHub</dd>
+            <dt>Experience</dt>
+            <dd>Student Web Developer, 2024 to Present</dd>
+          </dl>
+          <div class="buttons">
+            <button type="button" class="btn primary" data-open="contactModal"><svg class="icon" aria-hidden="true">
+                <use href="#i-mail" />
+              </svg>Message me</button>
+            <a href="files/resume.pdf" class="btn ghost" download="Johari-Alon-Resume.pdf">Download Resume</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="videoModal" aria-labelledby="videoTitle">
+    <div class="modal-body">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Close"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+      <h2 id="videoTitle">Demo</h2>
+      <div class="video-frame" id="videoFrame"></div>
+    </div>
+  </dialog>
 
   <dialog class="viewer" id="viewer">
     <button class="icon-btn" id="viewerClose" aria-label="Close image"><svg class="icon" viewBox="0 0 24 24">
