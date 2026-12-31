@@ -59,14 +59,19 @@ items.forEach(function (item) {
 const sections = document.querySelectorAll("main section[id]");
 const navLinks = nav.querySelectorAll("a");
 
+const visibleSections = new Set();
+
 const spy = new IntersectionObserver(
   function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
-        navLinks.forEach(function (link) {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-        });
+        visibleSections.add(entry.target.id);
+      } else {
+        visibleSections.delete(entry.target.id);
       }
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle("active", visibleSections.has(link.getAttribute("href").slice(1)));
     });
   },
   { rootMargin: "-40% 0px -55% 0px" }
@@ -102,8 +107,24 @@ filterSelect.addEventListener("change", function () {
 
 const viewer = document.getElementById("viewer");
 const viewerImg = document.getElementById("viewerImg");
+const viewerTitle = document.getElementById("viewerTitle");
+const thumbs = Array.from(document.querySelectorAll("button.thumb"));
+let gallery = [];
+let current = 0;
+let startX = null;
 
-document.querySelectorAll("button.thumb").forEach(function (thumb) {
+function showImage(index) {
+  current = (index + gallery.length) % gallery.length;
+  const img = gallery[current].querySelector("img");
+  viewerImg.src = img.src;
+  viewerImg.alt = img.alt;
+  viewerTitle.textContent = gallery[current].closest(".card").querySelector("h3").textContent;
+  viewerImg.classList.remove("swap");
+  void viewerImg.offsetWidth;
+  viewerImg.classList.add("swap");
+}
+
+thumbs.forEach(function (thumb) {
   const img = thumb.querySelector("img");
   function done() {
     thumb.classList.add("loaded");
@@ -114,10 +135,40 @@ document.querySelectorAll("button.thumb").forEach(function (thumb) {
     img.addEventListener("load", done);
   }
   thumb.addEventListener("click", function () {
-    viewerImg.src = img.src;
-    viewerImg.alt = img.alt;
+    gallery = thumbs.filter(function (item) {
+      return !item.closest(".card").hidden;
+    });
+    showImage(gallery.indexOf(thumb));
     viewer.showModal();
   });
+});
+
+document.getElementById("viewerPrev").addEventListener("click", function () {
+  showImage(current - 1);
+});
+
+document.getElementById("viewerNext").addEventListener("click", function () {
+  showImage(current + 1);
+});
+
+viewer.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft") {
+    showImage(current - 1);
+  }
+  if (event.key === "ArrowRight") {
+    showImage(current + 1);
+  }
+});
+
+viewerImg.addEventListener("pointerdown", function (event) {
+  startX = event.clientX;
+});
+
+viewerImg.addEventListener("pointerup", function (event) {
+  if (startX !== null && Math.abs(event.clientX - startX) > 50) {
+    showImage(current + (event.clientX < startX ? 1 : -1));
+  }
+  startX = null;
 });
 
 document.getElementById("viewerClose").addEventListener("click", function () {
@@ -127,6 +178,31 @@ document.getElementById("viewerClose").addEventListener("click", function () {
 viewer.addEventListener("click", function (event) {
   if (event.target === viewer) {
     viewer.close();
+  }
+});
+
+document.querySelectorAll("[data-inquiry]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    document.querySelector("#contactForm textarea").value = "Hi Johari, I need a " + button.dataset.inquiry + ". ";
+  });
+});
+
+const shareBtn = document.getElementById("shareBtn");
+const shareStatus = document.getElementById("shareStatus");
+
+shareBtn.addEventListener("click", async function () {
+  const url = shareBtn.dataset.url;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: document.title, url: url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      shareStatus.textContent = "Link copied.";
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      shareStatus.textContent = url;
+    }
   }
 });
 

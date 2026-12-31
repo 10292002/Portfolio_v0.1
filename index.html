@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"
       rel="stylesheet">
   </noscript>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script src="js/clarity.js" defer></script>
   <script src="js/modals.js?v=5" defer></script>
   <link rel="icon" type="image/webp" href="images/profile.webp">
@@ -86,6 +86,12 @@
     <symbol id="i-close" viewBox="0 0 24 24">
       <path d="M6 6l12 12M18 6 6 18" />
     </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path d="M4 12v8h16v-8M12 15V3M7 8l5-5 5 5" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M4 17v3h16v-3M12 3v12M7 10l5 5 5-5" />
+    </symbol>
   </svg>
   <div class="loader" id="loader" role="status" aria-label="Loading">
     <div class="loader-photo">
@@ -101,8 +107,8 @@
       <a href="#services">Services</a>
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a href="#credentials">Credentials</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
@@ -187,6 +193,7 @@
             </svg>
             <h3>Web Apps</h3>
             <p>Replace manual work with a system for orders, products, or records.</p>
+            <button type="button" class="watch" data-open="contactModal" data-inquiry="Web App">Ask about this</button>
           </article>
           <article class="card reveal">
             <svg class="icon service-icon" aria-hidden="true">
@@ -194,6 +201,8 @@
             </svg>
             <h3>Landing Pages</h3>
             <p>Show your business, products, and contact details on a mobile-friendly page.</p>
+            <button type="button" class="watch" data-open="contactModal" data-inquiry="Landing Page">Ask about
+              this</button>
           </article>
           <article class="card reveal">
             <svg class="icon service-icon" aria-hidden="true">
@@ -201,6 +210,8 @@
             </svg>
             <h3>Portfolio Websites</h3>
             <p>Present your skills and work to clients and employers.</p>
+            <button type="button" class="watch" data-open="contactModal" data-inquiry="Portfolio Website">Ask about
+              this</button>
           </article>
         </div>
       </div>
@@ -275,8 +286,8 @@
                   class="icon">
                   <use href="#i-link" />
                 </svg></a>
-              <button type="button" class="watch" data-video="" data-title="Leey Crafts and Blooms">Watch<svg class="icon"
-                  aria-hidden="true">
+              <button type="button" class="watch" data-video="" data-title="Leey Crafts and Blooms">Watch<svg
+                  class="icon" aria-hidden="true">
                   <use href="#i-play" />
                 </svg></button>
             </div>
@@ -329,7 +340,6 @@
                   <use href="#i-play" />
                 </svg></button>
             </div>
-            </svg></a>
           </article>
         </div>
         <div class="empty-state" id="emptyState" role="status" hidden>
@@ -376,76 +386,93 @@
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <div class="container">
-        <p class="label reveal">04 / Experience</p>
-        <h2 class="title reveal">Experience</h2>
-        <div class="item reveal">
-          <h3>Student Web Developer</h3>
-          <p class="meta">Bestlink College of the Philippines, 2024 to Present</p>
-          <p>Built web systems for school projects, including a grading system and ordering systems, using HTML, CSS,
-            JavaScript, PHP, and SQL.</p>
-        </div>
+    <div class="section">
+      <div class="container duo-grid">
+        <section id="credentials">
+          <p class="label reveal">04 / Credentials</p>
+          <h2 class="title reveal">Credentials</h2>
+          <div class="item reveal">
+            <h3>BS in Information Technology</h3>
+            <p class="meta">Bestlink College of the Philippines, Expected 2028</p>
+          </div>
+          <div class="item reveal">
+            <h3>Preparing Future Researchers</h3>
+            <p class="meta">Building Research Excellence Through Innovation, Global Perspectives, and Community
+              Engagement, 2026</p>
+          </div>
+          <div class="item reveal">
+            <h3>Tesda: NC II</h3>
+            <p class="meta">Computer Systems Servicing, 2025</p>
+          </div>
+        </section>
+        <section id="experience">
+          <p class="label reveal">05 / Experience</p>
+          <h2 class="title reveal">Experience</h2>
+          <div class="item reveal">
+            <h3>Student Web Developer</h3>
+            <p class="meta">Bestlink College of the Philippines, 2024 to Present</p>
+            <p>Built web systems for school projects, including a grading system and ordering systems, using HTML, CSS,
+              JavaScript, PHP, and SQL.</p>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <section class="section" id="credentials">
-      <div class="container">
-        <p class="label reveal">05 / Credentials</p>
-        <h2 class="title reveal">Credentials</h2>
-        <div class="item reveal">
-          <h3>BS in Information Technology</h3>
-          <p class="meta">Bestlink College of the Philippines, Expected 2028</p>
-        </div>
-        <div class="item reveal">
-          <h3>Preparing Future Researchers</h3>
-          <p class="meta">Building Research Excellence Through Innovation, Global Perspectives, and Community
-            Engagement, 2026</p>
-        </div>
-        <div class="item reveal">
-          <h3>Tesda: NC II</h3>
-          <p class="meta">Computer Systems Servicing, 2025</p>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <section class="section" id="contact">
       <div class="container">
         <p class="label reveal">06 / Contact</p>
         <h2 class="title reveal">Have a project in mind? Let's talk!</h2>
-        <div class="contact-list reveal">
-          <a href="mailto:joharialon98@gmail.com" class="contact-link"><span class="contact-name"><svg class="icon">
-                <use href="#i-mail" />
-              </svg>Email</span><svg class="icon">
-              <use href="#i-link" />
-            </svg></a>
-          <a href="tel:+639663167420" class="contact-link"><span class="contact-name"><svg class="icon">
-                <use href="#i-phone" />
-              </svg>Mobile</span><svg class="icon">
-              <use href="#i-link" />
-            </svg></a>
-          <a href="https://www.facebook.com/johari.alon.90" class="contact-link" target="_blank" rel="noopener"><span
-              class="contact-name"><svg class="icon">
-                <use href="#i-facebook" />
-              </svg>Facebook</span><svg class="icon">
-              <use href="#i-link" />
-            </svg></a>
-          <a href="https://www.linkedin.com/in/johari-alon-192174317/" class="contact-link" target="_blank"
-            rel="noopener"><span class="contact-name"><svg class="icon">
-                <use href="#i-linkedin" />
-              </svg>LinkedIn</span><svg class="icon">
-              <use href="#i-link" />
-            </svg></a>
-          <a href="https://github.com/10292002" class="contact-link" target="_blank" rel="noopener"><span
-              class="contact-name"><svg class="icon">
-                <use href="#i-git" />
-              </svg>GitHub</span><svg class="icon">
-              <use href="#i-link" />
-            </svg></a>
-          <button type="button" class="btn primary contact-cta" data-open="contactModal"><svg class="icon"
-              aria-hidden="true">
-              <use href="#i-chat" />
-            </svg>Send a message</button>
+        <div class="contact-grid">
+          <div class="contact-list reveal">
+            <a href="mailto:joharialon98@gmail.com" class="contact-link"><span class="contact-name"><svg class="icon">
+                  <use href="#i-mail" />
+                </svg>Email</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="tel:+639663167420" class="contact-link"><span class="contact-name"><svg class="icon">
+                  <use href="#i-phone" />
+                </svg>Mobile</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="https://www.facebook.com/johari.alon.90" class="contact-link" target="_blank" rel="noopener"><span
+                class="contact-name"><svg class="icon">
+                  <use href="#i-facebook" />
+                </svg>Facebook</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="https://www.linkedin.com/in/johari-alon-192174317/" class="contact-link" target="_blank"
+              rel="noopener"><span class="contact-name"><svg class="icon">
+                  <use href="#i-linkedin" />
+                </svg>LinkedIn</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <a href="https://github.com/10292002" class="contact-link" target="_blank" rel="noopener"><span
+                class="contact-name"><svg class="icon">
+                  <use href="#i-git" />
+                </svg>GitHub</span><svg class="icon">
+                <use href="#i-link" />
+              </svg></a>
+            <button type="button" class="btn primary contact-cta" data-open="contactModal"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-chat" />
+              </svg>Send a message</button>
+          </div>
+          <div class="panel qr-panel reveal">
+            <img src="images/qr-code.svg" alt="QR code of Johari Alon's portfolio" width="200" height="200"
+              loading="lazy">
+            <p>Scan to open my portfolio</p>
+            <div class="qr-actions">
+              <button type="button" class="btn ghost" id="shareBtn" data-url="https://jodev.wuaze.com/"><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-share" />
+                </svg>Share</button>
+              <a href="images/qr-code.svg" class="btn ghost" download="Johari-Alon-QR.svg"><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-download" />
+                </svg>Save QR</a>
+            </div>
+            <p id="shareStatus" role="status"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -535,14 +562,25 @@
     </div>
   </dialog>
 
-  <dialog class="viewer" id="viewer">
-    <button class="icon-btn" id="viewerClose" aria-label="Close image"><svg class="icon" viewBox="0 0 24 24">
-        <path d="M6 6l12 12M18 6 6 18" />
-      </svg></button>
-    <img id="viewerImg" alt="">
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-bar">
+      <h2 id="viewerTitle"></h2>
+      <button type="button" class="icon-btn" id="viewerClose" aria-label="Close image"><svg class="icon">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+    <img id="viewerImg" alt="" draggable="false">
+    <div class="viewer-nav">
+      <button type="button" class="icon-btn prev" id="viewerPrev" aria-label="Previous project"><svg class="icon">
+          <use href="#i-chevron" />
+        </svg></button>
+      <button type="button" class="icon-btn next" id="viewerNext" aria-label="Next project"><svg class="icon">
+          <use href="#i-chevron" />
+        </svg></button>
+    </div>
   </dialog>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 
 </html>
